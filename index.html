@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="窗边的小聊在等你。一起听雨、聊聊天，或猜一回数字。">
+<meta name="theme-color" content="#246c5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="窗边小屋">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>窗边小屋 · 小聊</title>
+<link rel="icon" type="image/svg+xml" href="window.svg">
+<link rel="stylesheet" href="home.css">
+<script defer src="chat.js"></script>
+<script defer src="home.js"></script>
+<script defer src="pwa.js"></script>
+</head>
+<body>
+    <noscript>请在浏览器中启用 JavaScript 来打开小屋。</noscript>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M6 19q-4-3-4-8a10 8.5 0 1 1 10 9l-2-.2-5 2Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.7"/></symbol>
+ <symbol id="rest" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12ZM16 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+ <symbol id="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18" fill="currentColor"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a4.2 4.2 0 0 1 0-8 6.5 6.5 0 0 1 12 1 3.5 3.5 0 0 1 0 7M10 13l-2 5m6-5-2 5m4 0-1 3m-9-1-.5 1"/></symbol>
+ <symbol id="memo" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M3 7h4M3 12h4M3 17h4M12 3v8l2.5-2 2.5 2V3"/></symbol>
+ <symbol id="closeGlyph" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><path d="M3 10.6 21 3l-7.6 18-2.8-7.6L3 10.6Zm7.6 2.8L21 3"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="feather" viewBox="0 0 24 24"><path d="M6 18q-3-7 4-11L21 3q0 8-4 13-4 4-11 2Zm-3 3 12-11"/></symbol>
+</svg>
+<main id="house">
+ <section id="view" aria-label="窗边的小聊">
+  <canvas id="scene" width="720" height="612" role="img" aria-label="小聊坐在窗边读书"></canvas>
+  <div class="specks" aria-hidden="true"></div>
+  <div class="stageHead">
+   <div class="brand"><img src="window.svg" alt="">窗边小屋</div>
+   <div class="smallBar">
+    <button class="sceneTool" id="light" title="自动昼夜，点击切换为白天" aria-label="切换昼夜"><svg><use href="#auto"/></svg></button>
+    <button class="sceneTool" id="sound" title="雨声" aria-label="轻柔雨声" aria-pressed="false"><svg><use href="#rain"/></svg></button>
+    <button class="sceneTool" id="wide" title="只看小屋" aria-label="只看小屋"><svg><use href="#expand"/></svg></button>
+   </div>
+  </div>
+  <div class="stageFoot">
+   <div class="timeBox"><time id="clock"></time><div id="calendar"></div></div>
+   <nav aria-label="小聊的活动">
+    <button data-act="read" aria-pressed="true"><svg><use href="#book"/></svg>读书</button>
+    <button data-act="talk" aria-pressed="false"><svg><use href="#chat"/></svg>聊天</button>
+    <button data-act="rest" aria-pressed="false"><svg><use href="#rest"/></svg>小憩</button>
+   </nav>
+  </div>
+  <div id="sub" hidden></div>
+ </section>
+ <section id="side" aria-label="对话">
+  <header>
+   <div class="avatar" aria-hidden="true"></div>
+   <div><h1>小聊</h1><div class="status"><span></span><b id="status">在窗边读书</b></div></div>
+   <button id="help" aria-label="聊天玩法">玩法</button>
+   <button class="memoryButton" id="memory"><svg><use href="#memo"/></svg>记忆</button>
+  </header>
+  <section id="log" role="log" aria-label="聊天记录" aria-live="polite"></section>
+  <div id="notice" role="status" hidden></div>
+  <aside id="composer">
+   <div id="ideas">
+    <button>我回来啦</button><button>讲个故事</button><button>猜数字</button>
+   </div>
+   <form id="form">
+    <textarea id="text" rows="2" placeholder="和小聊说说话…" maxlength="1000" enterkeyhint="send" aria-label="输入消息"></textarea>
+    <div class="formRow"><span id="tip">Enter 发送</span><button id="go" type="submit" aria-label="发送" disabled><svg><use href="#send"/></svg></button></div>
+   </form>
+   <footer><svg><use href="#lock"/></svg><span id="privacy">轻量对话 · 仅存本机</span></footer>
+  </aside>
+ </section>
+</main>
+<dialog id="journal" aria-labelledby="jTitle">
+ <div class="dialogTitle"><svg><use href="#memo"/></svg><h2 id="jTitle">小聊的记忆</h2><button id="close" aria-label="关闭"><svg><use href="#closeGlyph"/></svg></button></div>
+ <p class="info">称呼、便签和最近 40 条消息只存在当前设备上。</p>
+ <div class="list"><h3>你的称呼</h3><p id="userName"></p>
+ <h3>记住的事</h3><ul id="memos"></ul></div>
+ <div class="note"><svg><use href="#feather"/></svg>试着说「我叫小明」「记住我喜欢海边」或「忘记海边」。</div>
+ <div class="actions"><button data-clear="history">清空聊天</button><button data-clear="all">清空全部记忆</button></div>
+ <div class="confirm" hidden><p></p><button id="cancel">取消</button><button id="confirm">确认清空</button></div>
+</dialog>
+
+<dialog id="tools" aria-labelledby="tTitle">
+ <div class="dialogTitle"><svg><use href="#chat"/></svg><h2 id="tTitle">和小聊玩一会儿</h2><button id="leave" aria-label="关闭玩法"><svg><use href="#closeGlyph"/></svg></button></div>
+ <p>点一句发给小聊。想听故事的下一段，就说「继续」。猜数字时，从 1 到 50 里挑一个数发过来。</p>
+ <div class="examples"><button data-example>讲个故事</button><button data-example>猜数字</button><button data-example>讲个笑话</button><button data-example>我回来啦</button><button data-example>晚安</button></div>
+ <p class="info">小聊用预设对话陪你聊天。点画面上的雨云听雨，点月亮或太阳切换昼夜。「记忆」里可以查看和清空当前浏览器里的记录。</p>
+</dialog>
+</body></html>

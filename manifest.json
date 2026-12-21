@@ -1,0 +1,34 @@
+{
+ "id": "./",
+ "name": "窗边小屋 · 小聊",
+ "short_name": "窗边小屋",
+ "description": "窗边的小聊在等你。一起听雨、聊聊天，或猜一回数字。",
+ "lang": "zh-CN",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eae9de",
+ "theme_color": "#246c5e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "prefer_related_applications": false
+}
